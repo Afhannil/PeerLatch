@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --warm-canvas: #fffaf7;
+  --canvas: #f8fafc;
   --sheet: #ffffff;
-  --charcoal: #16100c;
-  --charcoal-mid: #241913;
-  --ink: #17110d;
-  --ink-muted: #5c4b41;
-  --line-warm: #f0dfd4;
+  --navy: #0b1220;
+  --navy-mid: #111a2e;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --line-cool: #e2e8f0;
   --primus-orange: #ff4d00;
   --primus-orange-dark: #e04300;
-  --primus-soft: #fff1e8;
+  --primus-soft: #fff4ed;
   --verified: #059669;
 }
 
@@ -27,11 +27,7 @@ html {
 }
 
 body {
-  background-color: var(--warm-canvas);
-  background-image:
-    radial-gradient(ellipse 72% 48% at 86% 2%, rgba(255, 77, 0, 0.11), transparent 60%),
-    radial-gradient(ellipse 56% 42% at 8% 88%, rgba(255, 138, 76, 0.08), transparent 58%);
-  background-attachment: fixed;
+  background-color: var(--canvas);
   color: var(--ink);
   font-family: var(--font-dm-sans), "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -47,18 +43,15 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Translucent warm hero veil so ElasticBackdrop mesh flexes visibly behind hero */
+/* Crisp translucent hero veil so ElasticBackdrop mesh stretches cleanly behind hero */
 .desk-grid {
-  background-color: rgba(255, 250, 247, 0.54);
-  background-image:
-    radial-gradient(ellipse 62% 55% at 86% 12%, rgba(255, 77, 0, 0.12), transparent 62%),
-    radial-gradient(ellipse 52% 48% at 10% 88%, rgba(255, 122, 26, 0.08), transparent 60%);
+  background-color: rgba(248, 250, 252, 0.64);
 }
 
 @keyframes fadeUp {
   0% {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   100% {
     opacity: 1;
@@ -69,8 +62,8 @@ body {
 @keyframes corridorSwap {
   0% {
     opacity: 0;
-    transform: translateY(12px);
-    filter: blur(3px);
+    transform: translateY(10px);
+    filter: blur(2px);
   }
   100% {
     opacity: 1;
@@ -98,24 +91,24 @@ body {
   }
   50% {
     opacity: 0.4;
-    transform: scale(1.65);
+    transform: scale(1.55);
   }
 }
 
 .anim-up {
-  animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .anim-up-1 {
-  animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: fadeUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
 
 .anim-up-2 {
-  animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: fadeUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .anim-corridor {
-  animation: corridorSwap 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: corridorSwap 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .anim-orange-shimmer {

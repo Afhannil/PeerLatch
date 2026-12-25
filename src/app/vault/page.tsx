@@ -8,9 +8,9 @@ import {
   Copy,
   Cpu,
   ExternalLink,
-  Layers,
   ShieldCheck,
 } from "lucide-react";
+import { BaseLogo } from "@/components/BrandMarks";
 import {
   BASE_NETWORKS,
   VAULT_SOLIDITY_SOURCE,
@@ -136,37 +136,37 @@ function VaultInner() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 space-y-8">
       <div className="space-y-1.5">
-        <div className="inline-flex items-center gap-2 text-[12.5px] font-extrabold uppercase tracking-wider text-[#FF4D00]">
-          <Layers className="h-4 w-4" />
-          <span>On Chain Settlement Architecture</span>
+        <div className="text-[12.5px] font-extrabold uppercase tracking-wider text-[#FF4D00]">
+          On Chain Settlement Architecture
         </div>
-        <h1 className="font-display text-[32px] sm:text-[38px] font-bold tracking-tight text-[#16100C]">
+        <h1 className="font-display text-[32px] sm:text-[38px] font-bold tracking-tight text-[#0F172A]">
           EscrowLatchVault Solidity Studio
         </h1>
-        <p className="max-w-2xl text-[15px] text-[#5C4B41]">
+        <p className="max-w-2xl text-[15px] text-[#475569]">
           Non custodial ERC20 escrow vault invoking Primus IPrimusZKTLS on Base
           Sepolia and Base Mainnet with dual nullifier replay blocking and live
           ethers v6 ABI calldata encoding.
         </p>
       </div>
 
-      {/* Primus Deployed Verifier Contracts */}
+      {/* Primus Deployed Verifier Contracts with Official Base Network Mark */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {[BASE_NETWORKS.baseSepolia, BASE_NETWORKS.baseMainnet].map((net) => (
           <div
             key={net.chainId}
-            className="rounded-2xl border border-[#F0DFD4] bg-white p-5 flex items-center justify-between gap-4 shadow-2xs"
+            className="rounded-2xl border border-[#E2E8F0] bg-white p-5 flex items-center justify-between gap-4 shadow-2xs"
           >
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="font-display text-[16px] font-bold text-[#16100C]">
+              <div className="flex items-center gap-2.5">
+                <BaseLogo size={22} />
+                <span className="font-display text-[16px] font-bold text-[#0F172A]">
                   {net.name}
                 </span>
-                <span className="rounded-full bg-[#FFF1E8] border border-[#FFD1B8] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#FF4D00]">
+                <span className="rounded-full bg-[#F1F5F9] border border-[#E2E8F0] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0F4C5C]">
                   Chain {net.chainId}
                 </span>
               </div>
-              <div className="mt-1 truncate font-mono text-[12px] text-[#6E5B50]">
+              <div className="mt-1.5 truncate font-mono text-[12px] text-[#64748B]">
                 {net.primusVerifierAddress}
               </div>
             </div>
@@ -174,7 +174,7 @@ function VaultInner() {
               href={`${net.explorerBase}/address/${net.primusVerifierAddress}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2 text-[12.5px] font-bold text-[#16100C] hover:border-[#FF4D00]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2 text-[12.5px] font-bold text-[#0F172A] hover:border-[#0F172A]"
             >
               <span>BaseScan</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -184,11 +184,11 @@ function VaultInner() {
       </div>
 
       {/* Triple ethers v6 Calldata Encoders */}
-      <div className="rounded-[24px] border border-[#F0DFD4] bg-white p-6 space-y-5 shadow-2xs">
+      <div className="rounded-[24px] border border-[#E2E8F0] bg-white p-6 space-y-5 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2">
-            <Cpu className="h-5 w-5 text-[#FF4D00]" />
-            <h2 className="font-display text-[19px] font-bold text-[#16100C]">
+            <Cpu className="h-5 w-5 text-[#0F4C5C]" />
+            <h2 className="font-display text-[19px] font-bold text-[#0F172A]">
               Triple Live ethers v6 Calldata Encoders
             </h2>
           </div>
@@ -198,7 +198,7 @@ function VaultInner() {
               <select
                 value={activeOrder.id}
                 onChange={(e) => setSelectedId(e.target.value)}
-                className="rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3 py-1.5 text-[13px] font-bold text-[#16100C] outline-none focus:border-[#FF4D00]"
+                className="rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-[13px] font-bold text-[#0F172A] outline-none focus:border-[#0F172A]"
               >
                 {orders.map((o) => (
                   <option key={o.id} value={o.id}>
@@ -207,7 +207,7 @@ function VaultInner() {
                 ))}
               </select>
             )}
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF1E8] px-3 py-1 text-[12px] font-bold text-[#FF4D00]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-3 py-1 text-[12px] font-bold text-[#047857]">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>ABI Verified</span>
             </span>
@@ -232,12 +232,12 @@ function VaultInner() {
               key: "release",
               label: "3. releaseWithProof (IPrimusZKTLS)",
               hex: releaseCalldata,
-              tone: "text-[#93C5FD]",
+              tone: "text-[#7DD3FC]",
             },
           ].map((block) => (
             <div
               key={block.key}
-              className="rounded-2xl bg-[#16100C] border border-[#3B281D] p-4 space-y-2.5"
+              className="rounded-2xl bg-[#0B1220] border border-[#1E293B] p-4 space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] font-bold text-white truncate">
@@ -272,22 +272,22 @@ function VaultInner() {
       </div>
 
       {/* Solidity Source */}
-      <div className="overflow-hidden rounded-[24px] border border-[#F0DFD4] bg-white shadow-2xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F0DFD4] bg-[#FFF6F0] px-6 py-4">
+      <div className="overflow-hidden rounded-[24px] border border-[#E2E8F0] bg-white shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-4">
           <div className="inline-flex items-center gap-2">
-            <Code2 className="h-4.5 w-4.5 text-[#FF4D00]" />
-            <span className="font-mono text-[13.5px] font-bold text-[#16100C]">
+            <Code2 className="h-4.5 w-4.5 text-[#0F4C5C]" />
+            <span className="font-mono text-[13.5px] font-bold text-[#0F172A]">
               contracts/EscrowLatchVault.sol
             </span>
           </div>
           <button
             type="button"
             onClick={() => doCopy(VAULT_SOLIDITY_SOURCE, "sol")}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8D1C3] bg-white px-3.5 py-1.5 text-[12.5px] font-bold text-[#16100C] hover:border-[#FF4D00]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-[12.5px] font-bold text-[#0F172A] hover:border-[#0F172A]"
           >
             {copiedKey === "sol" ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#FF4D00]" />
+                <Check className="h-3.5 w-3.5 text-[#059669]" />
                 <span>Copied Solidity</span>
               </>
             ) : (
@@ -298,7 +298,7 @@ function VaultInner() {
             )}
           </button>
         </div>
-        <pre className="overflow-x-auto bg-[#16100C] p-6 font-mono text-[12px] leading-relaxed text-[#FFE8DB]">
+        <pre className="overflow-x-auto bg-[#0B1220] p-6 font-mono text-[12px] leading-relaxed text-[#E2E8F0]">
           {VAULT_SOLIDITY_SOURCE}
         </pre>
       </div>
@@ -310,7 +310,7 @@ export default function VaultPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-20 text-center font-semibold text-[#6E5B50]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-20 text-center font-semibold text-[#64748B]">
           Loading Smart Vault Studio...
         </div>
       }

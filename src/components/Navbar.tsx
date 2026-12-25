@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LogOut, Menu, Plus, ShieldCheck, Wallet, X } from "lucide-react";
+import { LogOut, Menu, Plus, Wallet, X } from "lucide-react";
 import { PeerLatchLogo } from "./PeerLatchLogo";
+import { BaseLogo } from "./BrandMarks";
 import { useDeskSession } from "./DeskSessionProvider";
 import { formatShortAddress } from "@/lib/clipboard";
 
@@ -31,7 +32,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Primus Signature Orange Top Protocol Strip */}
+      {/* Signature Primus Orange Status Strip */}
       <div className="bg-[#FF4D00] text-white text-[12px] border-b border-[#E04300]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-9 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 overflow-x-auto whitespace-nowrap">
@@ -53,8 +54,8 @@ export function Navbar() {
           </div>
           <div className="hidden md:flex items-center gap-4 font-mono text-[11.5px] text-white/95">
             <span>Escrow Fee: 0.00%</span>
-            <span className="inline-flex items-center gap-1 font-bold text-white">
-              <ShieldCheck className="h-3.5 w-3.5 text-white" />
+            <span className="inline-flex items-center gap-1.5 font-bold text-white">
+              <BaseLogo size={14} />
               <span>Base Sepolia Ready</span>
             </span>
           </div>
@@ -62,14 +63,14 @@ export function Navbar() {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="border-b border-[#F0DFD4] bg-white/92 backdrop-blur-md">
+      <div className="border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-8">
             <Link href="/" aria-label="PeerLatch Home">
               <PeerLatchLogo size="md" theme="light" />
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1.5">
+            <nav className="hidden lg:flex items-center gap-1">
               {NAV_ITEMS.map((item) => {
                 const active =
                   item.href === "/"
@@ -79,10 +80,10 @@ export function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`rounded-xl px-3.5 py-2 text-[14px] font-bold transition ${
+                    className={`rounded-lg px-3.5 py-2 text-[14px] font-semibold transition ${
                       active
-                        ? "bg-[#FFF1E8] text-[#FF4D00] border border-[#FFD1B8]"
-                        : "text-[#5C4B41] hover:bg-[#FFF6F0] hover:text-[#16100C]"
+                        ? "bg-[#F1F5F9] text-[#0F172A] font-bold"
+                        : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
                     }`}
                   >
                     {item.label}
@@ -97,7 +98,7 @@ export function Navbar() {
               <>
                 <Link
                   href="/market"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#F0DFD4] bg-[#FFF8F4] px-3.5 py-2 text-[13px] font-bold text-[#16100C] hover:border-[#FF4D00]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-[13px] font-bold text-[#0F172A] hover:border-[#0F172A]"
                 >
                   <span className="h-2 w-2 rounded-full bg-[#059669]" />
                   <span className="font-mono text-[12.5px]">
@@ -109,7 +110,7 @@ export function Navbar() {
                   onClick={signOut}
                   aria-label="Sign Out"
                   title="Sign Out"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#F0DFD4] bg-white text-[#5C4B41] hover:text-[#16100C] hover:border-[#16100C]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0F172A] hover:border-[#0F172A]"
                 >
                   <LogOut className="h-4 w-4" />
                 </button>
@@ -118,13 +119,13 @@ export function Navbar() {
               <>
                 <Link
                   href="/login"
-                  className="rounded-xl border border-[#EBD5C8] bg-white px-4 py-2 text-[14px] font-bold text-[#16100C] hover:border-[#16100C] transition"
+                  className="rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-[14px] font-bold text-[#0F172A] hover:border-[#0F172A] transition"
                 >
                   Connect Desk
                 </Link>
                 <Link
                   href="/create"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF4D00] px-4.5 py-2 text-[14px] font-bold text-white shadow-[0_6px_18px_rgba(255,77,0,0.32)] hover:bg-[#E04300] transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF4D00] px-4.5 py-2 text-[14px] font-bold text-white shadow-[0_4px_14px_rgba(255,77,0,0.28)] hover:bg-[#E04300] transition"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Open Escrow</span>
@@ -137,14 +138,14 @@ export function Navbar() {
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle Menu"
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-xl border border-[#F0DFD4] bg-white text-[#16100C]"
+            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A]"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
         {menuOpen && (
-          <div className="lg:hidden border-t border-[#F0DFD4] bg-white px-4 py-4 space-y-1.5 shadow-xl">
+          <div className="lg:hidden border-t border-[#E2E8F0] bg-white px-4 py-4 space-y-1.5 shadow-xl">
             {NAV_ITEMS.map((item) => {
               const active =
                 item.href === "/"
@@ -157,18 +158,18 @@ export function Navbar() {
                   onClick={() => setMenuOpen(false)}
                   className={`block rounded-xl px-4 py-2.5 text-[15px] font-bold ${
                     active
-                      ? "bg-[#FFF1E8] text-[#FF4D00]"
-                      : "text-[#16100C] hover:bg-[#FFF6F0]"
+                      ? "bg-[#F1F5F9] text-[#0F172A]"
+                      : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
                   }`}
                 >
                   {item.label}
                 </Link>
               );
             })}
-            <div className="pt-3 border-t border-[#F0DFD4] flex items-center gap-2">
+            <div className="pt-3 border-t border-[#E2E8F0] flex items-center gap-2">
               {session ? (
                 <>
-                  <div className="flex-1 inline-flex items-center gap-2 rounded-xl border border-[#F0DFD4] bg-[#FFF8F4] px-3 py-2 font-mono text-[13px]">
+                  <div className="flex-1 inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 font-mono text-[13px]">
                     <Wallet className="h-4 w-4 text-[#FF4D00]" />
                     <span>{formatShortAddress(session.address)}</span>
                   </div>
@@ -178,7 +179,7 @@ export function Navbar() {
                       signOut();
                       setMenuOpen(false);
                     }}
-                    className="rounded-xl border border-[#F0DFD4] px-4 py-2 text-[14px] font-bold"
+                    className="rounded-xl border border-[#E2E8F0] px-4 py-2 text-[14px] font-bold"
                   >
                     Sign Out
                   </button>
@@ -188,7 +189,7 @@ export function Navbar() {
                   <Link
                     href="/login"
                     onClick={() => setMenuOpen(false)}
-                    className="flex-1 text-center rounded-xl border border-[#EBD5C8] px-4 py-2.5 text-[14px] font-bold text-[#16100C]"
+                    className="flex-1 text-center rounded-xl border border-[#CBD5E1] px-4 py-2.5 text-[14px] font-bold text-[#0F172A]"
                   >
                     Connect Desk
                   </Link>

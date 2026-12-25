@@ -12,13 +12,13 @@ import {
   Copy,
   Cpu,
   Fingerprint,
-  Landmark,
   Loader2,
   Lock,
   RefreshCcw,
   ShieldCheck,
-  Sparkles,
+  Terminal,
 } from "lucide-react";
+import { RailLogo, TokenLogo } from "@/components/BrandMarks";
 import type { EscrowOrder, PrimusAttestation } from "@/lib/types";
 import { buildSampleReceiptAttestation } from "@/lib/sampleReceipt";
 import { copyToClipboard, formatMoney, formatShortAddress } from "@/lib/clipboard";
@@ -316,7 +316,7 @@ export default function EscrowDealRoomPage({
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-20 text-center font-semibold text-[#6E5B50]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-20 text-center font-semibold text-[#64748B]">
         Loading Escrow Deal Room...
       </div>
     );
@@ -325,7 +325,7 @@ export default function EscrowDealRoomPage({
   if (!order) {
     return (
       <div className="mx-auto max-w-4xl px-4 sm:px-6 py-20 text-center space-y-4">
-        <h1 className="font-display text-[28px] font-bold text-[#16100C]">
+        <h1 className="font-display text-[28px] font-bold text-[#0F172A]">
           Escrow Order Not Found
         </h1>
         <Link
@@ -348,7 +348,7 @@ export default function EscrowDealRoomPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/market"
-          className="inline-flex items-center gap-2 text-[14px] font-bold text-[#5C4B41] hover:text-[#16100C]"
+          className="inline-flex items-center gap-2 text-[14px] font-bold text-[#475569] hover:text-[#0F172A]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Orderbook</span>
@@ -356,7 +356,7 @@ export default function EscrowDealRoomPage({
 
         <div className="flex flex-wrap items-center gap-2">
           {status?.configured ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-3.5 py-1.5 text-[12.5px] font-bold text-[#059669]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-3.5 py-1.5 text-[12.5px] font-bold text-[#047857]">
               <CheckCircle2 className="h-3.5 w-3.5" />
               <span>Primus zkTLS Live</span>
             </span>
@@ -372,7 +372,7 @@ export default function EscrowDealRoomPage({
               href="https://primuslabs.xyz"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-[#F0DFD4] bg-white px-3.5 py-1.5 text-[12.5px] font-bold text-[#16100C] hover:border-[#FF4D00]"
+              className="rounded-full border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-[12.5px] font-bold text-[#0F172A] hover:border-[#0F172A]"
             >
               Get Primus Extension
             </a>
@@ -381,15 +381,15 @@ export default function EscrowDealRoomPage({
       </div>
 
       {/* 4 Stage Horizontal Progress Stepper */}
-      <div className="rounded-[24px] border border-[#F0DFD4] bg-white p-6 shadow-2xs space-y-5">
+      <div className="rounded-[22px] border border-[#E2E8F0] bg-white p-6 shadow-2xs space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[13px] font-bold text-[#FF4D00] bg-[#FFF1E8] border border-[#FFD1B8] px-3 py-0.5 rounded-lg">
+              <span className="font-mono text-[13px] font-bold text-[#0F4C5C] bg-[#F0F9FF] border border-[#E0F2FE] px-3 py-0.5 rounded-lg">
                 Order {order.id}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF5EF] px-2.5 py-0.5 text-[12.5px] font-bold text-[#16100C]">
-                <Landmark className="h-3.5 w-3.5 text-[#FF4D00]" />
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-[12.5px] font-bold text-[#0F172A]">
+                <RailLogo rail={order.rail} size={15} />
                 <span>{order.railLabel}</span>
               </span>
               {remainingText && (
@@ -399,13 +399,16 @@ export default function EscrowDealRoomPage({
                 </span>
               )}
             </div>
-            <h1 className="font-display text-[28px] sm:text-[34px] font-bold tracking-tight text-[#16100C]">
-              {order.cryptoAmount.toLocaleString("en-US")} {order.cryptoAsset} for{" "}
-              {formatMoney(order.fiatAmount, order.fiatCurrency)} {order.fiatCurrency}
+            <h1 className="font-display text-[28px] sm:text-[34px] font-bold tracking-tight text-[#0F172A] flex flex-wrap items-center gap-2.5">
+              <TokenLogo asset={order.cryptoAsset} size={28} />
+              <span>
+                {order.cryptoAmount.toLocaleString("en-US")} {order.cryptoAsset} for{" "}
+                {formatMoney(order.fiatAmount, order.fiatCurrency)} {order.fiatCurrency}
+              </span>
             </h1>
           </div>
 
-          <div className="rounded-2xl bg-[#16100C] px-5 py-3.5 text-white shrink-0">
+          <div className="rounded-2xl bg-[#0B1220] px-5 py-3.5 text-white shrink-0">
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#FF8A4C]">
               Escrow State
             </div>
@@ -419,7 +422,7 @@ export default function EscrowDealRoomPage({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4 border-t border-[#F3E4DA]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4 border-t border-[#E2E8F0]">
           {[
             { num: 1, title: "Escrow Funded", sub: "Seller locked crypto" },
             { num: 2, title: "Buyer Locked", sub: "Rate reserved safely" },
@@ -432,25 +435,25 @@ export default function EscrowDealRoomPage({
                 key={st.num}
                 className={`rounded-xl border p-3.5 ${
                   done
-                    ? "border-[#FFD1B8] bg-[#FFF1E8]/80"
-                    : "border-[#F3E4DA] bg-[#FFF8F4]"
+                    ? "border-[#0F4C5C]/30 bg-[#F0F9FF]/70"
+                    : "border-[#E2E8F0] bg-[#F8FAFC]"
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <span
                     className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-[11.5px] font-bold ${
                       done
-                        ? "bg-[#FF4D00] text-white"
-                        : "bg-[#F0DFD4] text-[#5C4B41]"
+                        ? "bg-[#0F4C5C] text-white"
+                        : "bg-[#E2E8F0] text-[#475569]"
                     }`}
                   >
                     {st.num}
                   </span>
-                  <span className="text-[13.5px] font-bold text-[#16100C]">
+                  <span className="text-[13.5px] font-bold text-[#0F172A]">
                     {st.title}
                   </span>
                 </div>
-                <div className="mt-1 text-[12px] text-[#6E5B50]">{st.sub}</div>
+                <div className="mt-1 text-[12px] text-[#64748B]">{st.sub}</div>
               </div>
             );
           })}
@@ -461,12 +464,12 @@ export default function EscrowDealRoomPage({
         <div
           className={`flex items-start gap-2.5 rounded-2xl border px-4 py-3.5 text-[13.5px] font-semibold ${
             banner.type === "ok"
-              ? "border-[#FFD1B8] bg-[#FFF1E8] text-[#9A2E00]"
+              ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]"
               : "border-amber-300 bg-amber-50 text-amber-900"
           }`}
         >
           {banner.type === "ok" ? (
-            <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#FF4D00]" />
+            <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#059669]" />
           ) : (
             <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-amber-600" />
           )}
@@ -479,41 +482,41 @@ export default function EscrowDealRoomPage({
         {/* Left Action Workspace */}
         <div className="lg:col-span-7 space-y-5">
           {/* Counterparty & Payment Details Sheet */}
-          <div className="rounded-[24px] border border-[#F0DFD4] bg-white p-6 space-y-4 shadow-2xs">
-            <h2 className="font-display text-[19px] font-bold text-[#16100C]">
+          <div className="rounded-[22px] border border-[#E2E8F0] bg-white p-6 space-y-4 shadow-2xs">
+            <h2 className="font-display text-[19px] font-bold text-[#0F172A]">
               Escrow Settlement Sheet
             </h2>
-            <p className="text-[14px] text-[#5C4B41]">{order.note}</p>
+            <p className="text-[14px] text-[#475569]">{order.note}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
-              <div className="rounded-xl border border-[#F3E4DA] bg-[#FFF8F4] p-3.5">
-                <div className="text-[11px] font-bold uppercase text-[#6E5B50]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+                <div className="text-[11px] font-bold uppercase text-[#64748B]">
                   Seller Desk
                 </div>
-                <div className="mt-0.5 font-bold text-[#16100C]">
+                <div className="mt-0.5 font-bold text-[#0F172A]">
                   {order.sellerName}
                 </div>
-                <div className="font-mono text-[11.5px] text-[#6E5B50]">
+                <div className="font-mono text-[11.5px] text-[#64748B]">
                   {formatShortAddress(order.sellerAddress)}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#F3E4DA] bg-[#FFF8F4] p-3.5">
-                <div className="text-[11px] font-bold uppercase text-[#6E5B50]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+                <div className="text-[11px] font-bold uppercase text-[#64748B]">
                   Locked Buyer
                 </div>
-                <div className="mt-0.5 font-bold text-[#16100C]">
+                <div className="mt-0.5 font-bold text-[#0F172A]">
                   {order.buyerName || "Awaiting Buyer Lock"}
                 </div>
-                <div className="font-mono text-[11.5px] text-[#6E5B50]">
+                <div className="font-mono text-[11.5px] text-[#64748B]">
                   {order.buyerAddress
                     ? formatShortAddress(order.buyerAddress)
                     : "Open to any wallet"}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#F3E4DA] bg-[#FFF8F4] p-3.5">
-                <div className="text-[11px] font-bold uppercase text-[#6E5B50]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+                <div className="text-[11px] font-bold uppercase text-[#64748B]">
                   Masked Seller {order.railLabel} Tag
                 </div>
                 <div className="mt-0.5 font-mono text-[13.5px] font-bold text-[#FF4D00]">
@@ -521,22 +524,22 @@ export default function EscrowDealRoomPage({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#F3E4DA] bg-[#FFF8F4] p-3.5">
-                <div className="text-[11px] font-bold uppercase text-[#6E5B50]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+                <div className="text-[11px] font-bold uppercase text-[#64748B]">
                   Verified zkTLS Rule
                 </div>
-                <div className="mt-0.5 font-semibold text-[#16100C]">
+                <div className="mt-0.5 font-semibold text-[#0F172A]">
                   {order.conditionDisplay}
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#F0DFD4] bg-[#16100C] p-3.5 text-white flex items-center justify-between gap-3">
+            <div className="rounded-xl border border-[#1E293B] bg-[#0B1220] p-3.5 text-white flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#FF8A4C]">
                   Keccak256 Recipient Tag Hash
                 </div>
-                <div className="mt-0.5 truncate font-mono text-[11.5px] text-[#FFE8DB]">
+                <div className="mt-0.5 truncate font-mono text-[11.5px] text-[#E2E8F0]">
                   {order.recipientTagHash}
                 </div>
               </div>
@@ -562,14 +565,14 @@ export default function EscrowDealRoomPage({
 
           {/* Interactive Step Card Based on Status */}
           {order.status === "OPEN" && (
-            <div className="rounded-[24px] border-2 border-[#FF4D00]/35 bg-white p-6 space-y-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[#FF4D00]">
+            <div className="rounded-[22px] border-2 border-[#0F4C5C]/25 bg-white p-6 space-y-4 shadow-sm">
+              <div className="flex items-center gap-2 text-[#0F4C5C]">
                 <Lock className="h-5 w-5" />
-                <h2 className="font-display text-[20px] font-bold text-[#16100C]">
+                <h2 className="font-display text-[20px] font-bold text-[#0F172A]">
                   Step 2: Lock This Escrow Offer as Buyer
                 </h2>
               </div>
-              <p className="text-[14px] text-[#5C4B41]">
+              <p className="text-[14px] text-[#475569]">
                 Locking reserves {order.cryptoAmount} {order.cryptoAsset} exclusively
                 for your wallet for {order.lockDurationMinutes} minutes so you
                 can complete the off chain {order.railLabel} transfer safely.
@@ -577,7 +580,7 @@ export default function EscrowDealRoomPage({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[12px] font-bold text-[#16100C] mb-1">
+                  <label className="block text-[12px] font-bold text-[#0F172A] mb-1">
                     Buyer EVM Wallet Address
                   </label>
                   <input
@@ -585,11 +588,11 @@ export default function EscrowDealRoomPage({
                     value={buyerWallet}
                     onChange={(e) => setBuyerWallet(e.target.value)}
                     placeholder={session?.address || DEFAULT_BUYER}
-                    className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 font-mono text-[12.5px] outline-none focus:border-[#FF4D00] focus:bg-white"
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 font-mono text-[12.5px] outline-none focus:border-[#0F172A] focus:bg-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[12px] font-bold text-[#16100C] mb-1">
+                  <label className="block text-[12px] font-bold text-[#0F172A] mb-1">
                     Buyer Display Name
                   </label>
                   <input
@@ -597,7 +600,7 @@ export default function EscrowDealRoomPage({
                     value={buyerName}
                     onChange={(e) => setBuyerName(e.target.value)}
                     placeholder={session?.displayName || "Desk Buyer"}
-                    className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 text-[13.5px] font-semibold outline-none focus:border-[#FF4D00] focus:bg-white"
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-[13.5px] font-semibold outline-none focus:border-[#0F172A] focus:bg-white"
                   />
                 </div>
               </div>
@@ -619,28 +622,28 @@ export default function EscrowDealRoomPage({
           )}
 
           {order.status === "LOCKED" && (
-            <div className="rounded-[24px] border-2 border-[#FF4D00]/40 bg-white p-6 space-y-5 shadow-sm">
+            <div className="rounded-[22px] border-2 border-[#0F4C5C]/25 bg-white p-6 space-y-5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-5 w-5 text-[#FF4D00]" />
-                  <h2 className="font-display text-[20px] font-bold text-[#16100C]">
+                  <ShieldCheck className="h-5 w-5 text-[#0F4C5C]" />
+                  <h2 className="font-display text-[20px] font-bold text-[#0F172A]">
                     Step 3: Submit Primus zkTLS Payment Receipt
                   </h2>
                 </div>
-                <span className="font-mono text-[12px] font-bold text-[#FF4D00]">
+                <span className="font-mono text-[12px] font-bold text-[#0F4C5C]">
                   Buyer: {formatShortAddress(activeBuyerWallet)}
                 </span>
               </div>
 
-              <p className="text-[14px] leading-relaxed text-[#5C4B41]">
+              <p className="text-[14px] leading-relaxed text-[#475569]">
                 Send exactly{" "}
-                <strong className="text-[#16100C]">
+                <strong className="text-[#0F172A]">
                   {formatMoney(order.fiatAmount, order.fiatCurrency)} {order.fiatCurrency}
                 </strong>{" "}
-                via <strong className="text-[#16100C]">{order.railLabel}</strong> to{" "}
+                via <strong className="text-[#0F172A]">{order.railLabel}</strong> to{" "}
                 <strong className="font-mono text-[#FF4D00]">{order.maskedPayTag}</strong>,
                 then verify your payment receipt with Primus zkTLS to release{" "}
-                <strong className="text-[#16100C]">
+                <strong className="text-[#0F172A]">
                   {order.cryptoAmount} {order.cryptoAsset}
                 </strong>{" "}
                 automatically.
@@ -648,7 +651,7 @@ export default function EscrowDealRoomPage({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11.5px] font-bold text-[#6E5B50] mb-1">
+                  <label className="block text-[11.5px] font-bold text-[#64748B] mb-1">
                     Primus Marketplace Template UUID
                   </label>
                   <input
@@ -656,11 +659,11 @@ export default function EscrowDealRoomPage({
                     value={templateOverride}
                     onChange={(e) => setTemplateOverride(e.target.value)}
                     placeholder="Paste Primus Template UUID for live proof"
-                    className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3 py-2 font-mono text-[12px] outline-none focus:border-[#FF4D00] focus:bg-white"
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 font-mono text-[12px] outline-none focus:border-[#0F172A] focus:bg-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11.5px] font-bold text-[#6E5B50] mb-1">
+                  <label className="block text-[11.5px] font-bold text-[#64748B] mb-1">
                     Simulation Receipt Reference (Optional)
                   </label>
                   <input
@@ -668,7 +671,7 @@ export default function EscrowDealRoomPage({
                     value={simPaymentRef}
                     onChange={(e) => setSimPaymentRef(e.target.value)}
                     placeholder="Auto generated unique transfer ID"
-                    className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3 py-2 font-mono text-[12px] outline-none focus:border-[#FF4D00] focus:bg-white"
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 font-mono text-[12px] outline-none focus:border-[#0F172A] focus:bg-white"
                   />
                 </div>
               </div>
@@ -692,26 +695,26 @@ export default function EscrowDealRoomPage({
                   type="button"
                   disabled={busyAction !== null}
                   onClick={handleSimulateRelease}
-                  className="flex-1 min-w-[210px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#16100C] px-5 py-3.5 text-[14px] font-bold text-white hover:bg-[#291D16] transition disabled:opacity-60"
+                  className="flex-1 min-w-[210px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B1220] px-5 py-3.5 text-[14px] font-bold text-white hover:bg-[#1E293B] transition disabled:opacity-60"
                 >
                   {busyAction === "sim" ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <Sparkles className="h-4 w-4 text-[#FF8A4C]" />
+                    <Terminal className="h-4 w-4 text-[#FF8A4C]" />
                   )}
                   <span>Simulate zkTLS Receipt Proof</span>
                 </button>
               </div>
 
-              <div className="pt-3 border-t border-[#F3E4DA] flex items-center justify-between gap-3">
-                <span className="text-[12.5px] text-[#6E5B50]">
+              <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
+                <span className="text-[12.5px] text-[#64748B]">
                   Changed your mind before sending fiat?
                 </span>
                 <button
                   type="button"
                   disabled={busyAction !== null}
                   onClick={handleUnlockOffer}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#F0DFD4] bg-[#FFF8F4] px-3.5 py-2 text-[12.5px] font-bold text-[#5C4B41] hover:text-[#16100C] hover:border-[#16100C] transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2 text-[12.5px] font-bold text-[#475569] hover:text-[#0F172A] hover:border-[#0F172A] transition"
                 >
                   <RefreshCcw className="h-3.5 w-3.5" />
                   <span>Cancel Lock and Reopen</span>
@@ -721,12 +724,10 @@ export default function EscrowDealRoomPage({
           )}
 
           {order.status === "RELEASED" && order.settlement && (
-            <div className="rounded-[24px] border-2 border-[#FF4D00] bg-[#16100C] p-6 sm:p-7 text-white space-y-5 shadow-lg">
+            <div className="rounded-[22px] border-2 border-[#FF4D00] bg-[#0B1220] p-6 sm:p-7 text-white space-y-5 shadow-lg">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF4D00] text-white">
-                    <CheckCircle2 className="h-5 w-5" />
-                  </span>
+                  <TokenLogo asset={order.cryptoAsset} size={36} />
                   <div>
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#FF8A4C]">
                       Cryptographic Settlement Certificate
@@ -741,21 +742,21 @@ export default function EscrowDealRoomPage({
                 </span>
               </div>
 
-              <div className="rounded-2xl border border-[#3B281D] bg-[#211711] p-4 font-mono text-[11.5px] space-y-2 break-all">
+              <div className="rounded-2xl border border-[#1E293B] bg-[#111A2E] p-4 font-mono text-[11.5px] space-y-2 break-all">
                 <div>
-                  <span className="text-[#B8A295]">paymentNullifier: </span>
+                  <span className="text-[#94A3B8]">paymentNullifier: </span>
                   <span className="text-[#FF8A4C]">
                     {order.settlement.paymentNullifier}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#B8A295]">attestorAddress: </span>
+                  <span className="text-[#94A3B8]">attestorAddress: </span>
                   <span className="text-white">
                     {order.settlement.attestorAddress}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#B8A295]">verifiedFiatAmount: </span>
+                  <span className="text-[#94A3B8]">verifiedFiatAmount: </span>
                   <span className="text-white">
                     {formatMoney(
                       order.settlement.verifiedFiatAmount,
@@ -765,7 +766,7 @@ export default function EscrowDealRoomPage({
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#B8A295]">verificationMode: </span>
+                  <span className="text-[#94A3B8]">verificationMode: </span>
                   <span className="text-[#FF8A4C]">
                     {order.settlement.mode === "live"
                       ? "Live Primus zkTLS Attestation"
@@ -812,15 +813,15 @@ export default function EscrowDealRoomPage({
 
         {/* Right: Chronological Deal Audit Timeline */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="rounded-[24px] border border-[#F0DFD4] bg-white p-6 space-y-5 shadow-2xs">
-            <div className="flex items-center justify-between border-b border-[#F3E4DA] pb-4">
+          <div className="rounded-[22px] border border-[#E2E8F0] bg-white p-6 space-y-5 shadow-2xs">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
               <div className="inline-flex items-center gap-2">
-                <Fingerprint className="h-5 w-5 text-[#FF4D00]" />
-                <h2 className="font-display text-[18px] font-bold text-[#16100C]">
+                <Fingerprint className="h-5 w-5 text-[#0F4C5C]" />
+                <h2 className="font-display text-[18px] font-bold text-[#0F172A]">
                   Escrow Audit Timeline
                 </h2>
               </div>
-              <span className="font-mono text-[12px] font-bold text-[#6E5B50]">
+              <span className="font-mono text-[12px] font-bold text-[#64748B]">
                 {order.timeline.length} Events
               </span>
             </div>
@@ -829,19 +830,19 @@ export default function EscrowDealRoomPage({
               {order.timeline.map((ev, i) => (
                 <div key={ev.id} className="flex gap-3">
                   <div className="flex flex-col items-center">
-                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFF1E8] border border-[#FFD1B8] font-mono text-[11px] font-bold text-[#FF4D00]">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F0F9FF] border border-[#BAE6FD] font-mono text-[11px] font-bold text-[#0F4C5C]">
                       {i + 1}
                     </span>
                     {i < order.timeline.length - 1 && (
-                      <span className="w-0.5 flex-1 bg-[#F0DFD4] my-1" />
+                      <span className="w-0.5 flex-1 bg-[#E2E8F0] my-1" />
                     )}
                   </div>
                   <div className="pb-2 space-y-0.5">
-                    <div className="text-[14px] font-bold text-[#16100C]">
+                    <div className="text-[14px] font-bold text-[#0F172A]">
                       {ev.title}
                     </div>
-                    <p className="text-[13px] text-[#5C4B41]">{ev.detail}</p>
-                    <div className="font-mono text-[11px] text-[#857064]">
+                    <p className="text-[13px] text-[#475569]">{ev.detail}</p>
+                    <div className="font-mono text-[11px] text-[#64748B]">
                       Actor: {ev.actor}
                     </div>
                   </div>
@@ -850,9 +851,9 @@ export default function EscrowDealRoomPage({
             </div>
           </div>
 
-          <div className="rounded-[22px] border border-[#F0DFD4] bg-[#FFF8F4] p-5 space-y-2.5 text-[13px] text-[#5C4B41]">
-            <div className="font-display font-bold text-[#16100C] flex items-center gap-2">
-              <ShieldCheck className="h-4.5 w-4.5 text-[#FF4D00]" />
+          <div className="rounded-[22px] border border-[#E2E8F0] bg-[#F8FAFC] p-5 space-y-2.5 text-[13px] text-[#475569]">
+            <div className="font-display font-bold text-[#0F172A] flex items-center gap-2">
+              <ShieldCheck className="h-4.5 w-4.5 text-[#0F4C5C]" />
               <span>Zero Replay Guarantee</span>
             </div>
             <p className="leading-relaxed">

@@ -27,7 +27,7 @@ export function ElasticBackdrop() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const spacing = 42;
+    const spacing = 44;
     let cols = 0;
     let rows = 0;
     let nodes: GridNode[] = [];
@@ -58,10 +58,10 @@ export function ElasticBackdrop() {
 
     const drawStatic = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "rgba(255, 77, 0, 0.13)";
+      ctx.fillStyle = "rgba(15, 23, 42, 0.11)";
       for (const n of nodes) {
         ctx.beginPath();
-        ctx.arc(n.ox, n.oy, 1.3, 0, Math.PI * 2);
+        ctx.arc(n.ox, n.oy, 1.2, 0, Math.PI * 2);
         ctx.fill();
       }
     };
@@ -98,7 +98,7 @@ export function ElasticBackdrop() {
       active = false;
     };
 
-    const INFLUENCE_RADIUS = 215;
+    const INFLUENCE_RADIUS = 210;
     const PULL_STRENGTH = 0.24;
     const SPRING = 0.085;
     const FRICTION = 0.78;
@@ -114,7 +114,6 @@ export function ElasticBackdrop() {
         glow *= 0.9;
       }
 
-      // Soft warm atmospheric glow behind the warped mesh
       if (glow > 0.01 && smoothX > -500) {
         const bgGrad = ctx.createRadialGradient(
           smoothX,
@@ -122,18 +121,17 @@ export function ElasticBackdrop() {
           0,
           smoothX,
           smoothY,
-          INFLUENCE_RADIUS * 1.15
+          INFLUENCE_RADIUS * 1.1
         );
-        bgGrad.addColorStop(0, `rgba(255, 77, 0, ${0.11 * glow})`);
-        bgGrad.addColorStop(0.5, `rgba(255, 138, 76, ${0.045 * glow})`);
+        bgGrad.addColorStop(0, `rgba(255, 77, 0, ${0.075 * glow})`);
+        bgGrad.addColorStop(0.55, `rgba(15, 76, 92, ${0.03 * glow})`);
         bgGrad.addColorStop(1, "rgba(255, 77, 0, 0)");
         ctx.fillStyle = bgGrad;
         ctx.beginPath();
-        ctx.arc(smoothX, smoothY, INFLUENCE_RADIUS * 1.15, 0, Math.PI * 2);
+        ctx.arc(smoothX, smoothY, INFLUENCE_RADIUS * 1.1, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Update spring physics for every lattice node
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         let targetX = n.ox;
@@ -157,7 +155,6 @@ export function ElasticBackdrop() {
         n.y += n.vy;
       }
 
-      // Render subtle stretched mesh lines ONLY where fabric is actively pulled
       ctx.lineWidth = 1;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
@@ -166,7 +163,7 @@ export function ElasticBackdrop() {
           const disp = Math.hypot(n.x - n.ox, n.y - n.oy);
 
           if (disp > 0.65) {
-            const alpha = Math.min(0.32, (disp / 22) * 0.34);
+            const alpha = Math.min(0.28, (disp / 22) * 0.3);
             ctx.strokeStyle = `rgba(255, 77, 0, ${alpha})`;
 
             if (c + 1 < cols) {
@@ -185,12 +182,19 @@ export function ElasticBackdrop() {
             }
           }
 
-          const dotAlpha = 0.13 + Math.min(0.52, (disp / 18) * 0.52);
-          const dotRadius = 1.25 + Math.min(1.6, (disp / 18) * 1.6);
-          ctx.fillStyle = `rgba(255, 77, 0, ${dotAlpha})`;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, dotRadius, 0, Math.PI * 2);
-          ctx.fill();
+          if (disp > 0.8) {
+            const dotAlpha = 0.22 + Math.min(0.45, (disp / 18) * 0.45);
+            const dotRadius = 1.2 + Math.min(1.5, (disp / 18) * 1.5);
+            ctx.fillStyle = `rgba(255, 77, 0, ${dotAlpha})`;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, dotRadius, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = "rgba(15, 23, 42, 0.11)";
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 1.15, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       }
 

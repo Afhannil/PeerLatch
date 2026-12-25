@@ -6,9 +6,9 @@ import {
   AlertCircle,
   Loader2,
   Lock,
-  PlusCircle,
   ShieldCheck,
 } from "lucide-react";
+import { RailLogo, TokenLogo } from "@/components/BrandMarks";
 import { useDeskSession } from "@/components/DeskSessionProvider";
 import { formatMoney } from "@/lib/clipboard";
 import type { CryptoAsset, FiatCurrency, PaymentRail } from "@/lib/types";
@@ -80,14 +80,13 @@ function CreateEscrowInner() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 space-y-8">
       <div className="space-y-1.5">
-        <div className="inline-flex items-center gap-2 text-[12.5px] font-extrabold uppercase tracking-wider text-[#FF4D00]">
-          <PlusCircle className="h-4 w-4" />
-          <span>Seller Liquidity Studio</span>
+        <div className="text-[12.5px] font-extrabold uppercase tracking-wider text-[#FF4D00]">
+          Seller Liquidity Studio
         </div>
-        <h1 className="font-display text-[32px] sm:text-[38px] font-bold tracking-tight text-[#16100C]">
+        <h1 className="font-display text-[32px] sm:text-[38px] font-bold tracking-tight text-[#0F172A]">
           Open a Trustless Escrow Offer
         </h1>
-        <p className="max-w-2xl text-[15px] text-[#5C4B41]">
+        <p className="max-w-2xl text-[15px] text-[#475569]">
           Configure your crypto deposit, fiat rail, and recipient tag. Your tag
           is hashed via keccak256 so only verified payments to your account can
           release escrow funds.
@@ -104,13 +103,13 @@ function CreateEscrowInner() {
           )}
 
           {/* Seller Identity */}
-          <div className="rounded-[24px] border border-[#F0DFD4] bg-white p-6 space-y-4 shadow-2xs">
-            <h2 className="font-display text-[17px] font-bold text-[#16100C]">
+          <div className="rounded-[22px] border border-[#E2E8F0] bg-white p-6 space-y-4 shadow-2xs">
+            <h2 className="font-display text-[17px] font-bold text-[#0F172A]">
               1. Seller Wallet & Desk Identity
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+                <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                   Desk Display Name
                 </label>
                 <input
@@ -118,11 +117,11 @@ function CreateEscrowInner() {
                   required
                   value={sellerName}
                   onChange={(e) => setSellerName(e.target.value)}
-                  className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 text-[14px] font-semibold outline-none focus:border-[#FF4D00] focus:bg-white"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-[14px] font-semibold outline-none focus:border-[#0F172A] focus:bg-white"
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+                <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                   Seller EVM Address
                 </label>
                 <input
@@ -130,34 +129,37 @@ function CreateEscrowInner() {
                   required
                   value={sellerAddress}
                   onChange={(e) => setSellerAddress(e.target.value)}
-                  className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 font-mono text-[12.5px] outline-none focus:border-[#FF4D00] focus:bg-white"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 font-mono text-[12.5px] outline-none focus:border-[#0F172A] focus:bg-white"
                 />
               </div>
             </div>
           </div>
 
           {/* Escrow Economics */}
-          <div className="rounded-[24px] border border-[#F0DFD4] bg-white p-6 space-y-4 shadow-2xs">
-            <h2 className="font-display text-[17px] font-bold text-[#16100C]">
+          <div className="rounded-[22px] border border-[#E2E8F0] bg-white p-6 space-y-4 shadow-2xs">
+            <h2 className="font-display text-[17px] font-bold text-[#0F172A]">
               2. Crypto Deposit & Fiat Terms
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+                <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                   Crypto Asset
                 </label>
-                <select
-                  value={cryptoAsset}
-                  onChange={(e) => setCryptoAsset(e.target.value as CryptoAsset)}
-                  className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 text-[14px] font-bold outline-none focus:border-[#FF4D00]"
-                >
-                  <option value="USDC">USDC</option>
-                  <option value="USDT">USDT</option>
-                  <option value="ETH">ETH</option>
-                </select>
+                <div className="flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5">
+                  <TokenLogo asset={cryptoAsset} size={18} />
+                  <select
+                    value={cryptoAsset}
+                    onChange={(e) => setCryptoAsset(e.target.value as CryptoAsset)}
+                    className="w-full bg-transparent text-[14px] font-bold text-[#0F172A] outline-none"
+                  >
+                    <option value="USDC">USDC</option>
+                    <option value="USDT">USDT</option>
+                    <option value="ETH">ETH</option>
+                  </select>
+                </div>
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+                <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                   Crypto Amount Locked
                 </label>
                 <input
@@ -167,17 +169,17 @@ function CreateEscrowInner() {
                   required
                   value={cryptoAmount}
                   onChange={(e) => setCryptoAmount(e.target.value)}
-                  className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 font-mono text-[14px] font-bold outline-none focus:border-[#FF4D00] focus:bg-white"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 font-mono text-[14px] font-bold outline-none focus:border-[#0F172A] focus:bg-white"
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+                <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                   Fiat Currency
                 </label>
                 <select
                   value={fiatCurrency}
                   onChange={(e) => setFiatCurrency(e.target.value as FiatCurrency)}
-                  className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 text-[14px] font-bold outline-none focus:border-[#FF4D00]"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-[14px] font-bold text-[#0F172A] outline-none focus:border-[#0F172A]"
                 >
                   <option value="USD">USD ($)</option>
                   <option value="EUR">EUR (€)</option>
@@ -185,7 +187,7 @@ function CreateEscrowInner() {
                 </select>
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+                <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                   Fiat Amount Required
                 </label>
                 <input
@@ -195,41 +197,44 @@ function CreateEscrowInner() {
                   required
                   value={fiatAmount}
                   onChange={(e) => setFiatAmount(e.target.value)}
-                  className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 font-mono text-[14px] font-bold outline-none focus:border-[#FF4D00] focus:bg-white"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 font-mono text-[14px] font-bold outline-none focus:border-[#0F172A] focus:bg-white"
                 />
               </div>
             </div>
           </div>
 
           {/* Payment Rail & Privacy Hash */}
-          <div className="rounded-[24px] border border-[#F0DFD4] bg-white p-6 space-y-4 shadow-2xs">
-            <h2 className="font-display text-[17px] font-bold text-[#16100C]">
+          <div className="rounded-[22px] border border-[#E2E8F0] bg-white p-6 space-y-4 shadow-2xs">
+            <h2 className="font-display text-[17px] font-bold text-[#0F172A]">
               3. Off Chain Rail & Primus Proof Settings
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+                <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                   Payment Rail
                 </label>
-                <select
-                  value={rail}
-                  onChange={(e) => setRail(e.target.value as PaymentRail)}
-                  className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 text-[14px] font-bold outline-none focus:border-[#FF4D00]"
-                >
-                  <option value="wise">Wise</option>
-                  <option value="revolut">Revolut</option>
-                  <option value="paypal">PayPal</option>
-                  <option value="binancepay">Binance Pay</option>
-                </select>
+                <div className="flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5">
+                  <RailLogo rail={rail} size={18} />
+                  <select
+                    value={rail}
+                    onChange={(e) => setRail(e.target.value as PaymentRail)}
+                    className="w-full bg-transparent text-[14px] font-bold text-[#0F172A] outline-none"
+                  >
+                    <option value="wise">Wise</option>
+                    <option value="revolut">Revolut</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="binancepay">Binance Pay</option>
+                  </select>
+                </div>
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+                <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                   Buyer Lock Expiry Window
                 </label>
                 <select
                   value={lockDurationMinutes}
                   onChange={(e) => setLockDurationMinutes(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 text-[14px] font-bold outline-none focus:border-[#FF4D00]"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-[14px] font-bold text-[#0F172A] outline-none focus:border-[#0F172A]"
                 >
                   <option value={15}>15 Minutes</option>
                   <option value={30}>30 Minutes</option>
@@ -240,7 +245,7 @@ function CreateEscrowInner() {
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+              <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                 Your Payment Handle or Email (Stored Privately as Hash)
               </label>
               <input
@@ -249,13 +254,13 @@ function CreateEscrowInner() {
                 value={rawPayTag}
                 onChange={(e) => setRawPayTag(e.target.value)}
                 placeholder="name@wise.com or @revtag"
-                className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 font-mono text-[13px] outline-none focus:border-[#FF4D00] focus:bg-white"
+                className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 font-mono text-[13px] outline-none focus:border-[#0F172A] focus:bg-white"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+                <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                   Optional Primus Template UUID
                 </label>
                 <input
@@ -263,11 +268,11 @@ function CreateEscrowInner() {
                   value={templateId}
                   onChange={(e) => setTemplateId(e.target.value)}
                   placeholder="Optional Primus Marketplace UUID"
-                  className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 font-mono text-[12px] outline-none focus:border-[#FF4D00] focus:bg-white"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 font-mono text-[12px] outline-none focus:border-[#0F172A] focus:bg-white"
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-[#16100C] mb-1.5">
+                <label className="block text-[12.5px] font-bold text-[#0F172A] mb-1.5">
                   Buyer Instructions Note
                 </label>
                 <input
@@ -275,7 +280,7 @@ function CreateEscrowInner() {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Instant release upon Primus receipt proof"
-                  className="w-full rounded-xl border border-[#E8D1C3] bg-[#FFF8F4] px-3.5 py-2.5 text-[13.5px] outline-none focus:border-[#FF4D00] focus:bg-white"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-[13.5px] outline-none focus:border-[#0F172A] focus:bg-white"
                 />
               </div>
             </div>
@@ -284,7 +289,7 @@ function CreateEscrowInner() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FF4D00] px-6 py-4 text-[15.5px] font-bold text-white shadow-[0_12px_28px_rgba(255,77,0,0.32)] hover:bg-[#E04300] transition disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FF4D00] px-6 py-4 text-[15.5px] font-bold text-white shadow-[0_12px_26px_rgba(255,77,0,0.28)] hover:bg-[#E04300] transition disabled:opacity-60"
           >
             {submitting ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -297,7 +302,7 @@ function CreateEscrowInner() {
 
         {/* Live Escrow Offer Preview Panel */}
         <div className="lg:col-span-5">
-          <div className="sticky top-28 rounded-[26px] border border-[#3B281D] bg-[#16100C] p-6 sm:p-7 text-white space-y-5 shadow-xl">
+          <div className="sticky top-28 rounded-[24px] border border-[#1E293B] bg-[#0B1220] p-6 sm:p-7 text-white space-y-5 shadow-xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#FF8A4C]">
@@ -307,42 +312,52 @@ function CreateEscrowInner() {
                   Escrow Order Terms
                 </h3>
               </div>
-              <span className="rounded-full bg-[#FF4D00]/25 border border-[#FF4D00]/40 px-3 py-1 font-mono text-[11.5px] font-bold text-[#FF8A4C]">
+              <span className="rounded-full bg-[#10B981]/20 border border-[#10B981]/40 px-3 py-1 font-mono text-[11.5px] font-bold text-[#6EE7B7]">
                 OPEN
               </span>
             </div>
 
-            <div className="rounded-2xl border border-[#3B281D] bg-[#211711] p-4 space-y-3">
+            <div className="rounded-2xl border border-[#1E293B] bg-[#111A2E] p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] text-[#CBBAB0]">Crypto Locked</span>
-                <span className="font-mono text-[18px] font-bold text-white tabular-nums">
-                  {cryptoAmount || "0"} {cryptoAsset}
+                <span className="text-[13px] text-[#94A3B8]">Crypto Locked</span>
+                <span className="inline-flex items-center gap-2 font-mono text-[18px] font-bold text-white tabular-nums">
+                  <TokenLogo asset={cryptoAsset} size={20} />
+                  <span>
+                    {cryptoAmount || "0"} {cryptoAsset}
+                  </span>
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[13px] text-[#CBBAB0]">Fiat Settlement</span>
+                <span className="text-[13px] text-[#94A3B8]">Fiat Settlement</span>
                 <span className="font-mono text-[18px] font-bold text-[#FF8A4C] tabular-nums">
                   {formatMoney(numFiat, fiatCurrency)} {fiatCurrency}
                 </span>
               </div>
-              <div className="flex items-center justify-between border-t border-white/10 pt-2.5 text-[12.5px] text-[#CBBAB0]">
+              <div className="flex items-center justify-between border-t border-white/10 pt-2.5 text-[12.5px] text-[#94A3B8]">
+                <span>Payment Rail</span>
+                <span className="inline-flex items-center gap-1.5 font-bold text-white">
+                  <RailLogo rail={rail} size={15} surface="dark" />
+                  <span className="capitalize">{rail === "binancepay" ? "Binance Pay" : rail}</span>
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-[12.5px] text-[#94A3B8]">
                 <span>Implied Unit Rate</span>
                 <span className="font-mono text-white">
                   {impliedRate} {fiatCurrency} / {cryptoAsset}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[12.5px] text-[#CBBAB0]">
+              <div className="flex items-center justify-between text-[12.5px] text-[#94A3B8]">
                 <span>Lock Window</span>
                 <span className="font-mono text-white">{lockDurationMinutes} Minutes</span>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#3B281D] bg-black/25 p-4 space-y-2 text-[12.5px] text-[#E6D8CF]">
+            <div className="rounded-2xl border border-[#1E293B] bg-[#111A2E]/60 p-4 space-y-2 text-[12.5px] text-[#CBD5E1]">
               <div className="inline-flex items-center gap-1.5 font-bold text-[#FF8A4C]">
                 <ShieldCheck className="h-4 w-4" />
                 <span>Automated Privacy Protection</span>
               </div>
-              <p className="leading-relaxed text-[#CBBAB0]">
+              <p className="leading-relaxed text-[#94A3B8]">
                 Your raw payment handle is masked on the public orderbook and
                 stored as a deterministic keccak256 hash. Buyers prove payment
                 matching that hash without revealing your personal details.
@@ -359,7 +374,7 @@ export default function CreateEscrowPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-20 text-center font-semibold text-[#6E5B50]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-20 text-center font-semibold text-[#64748B]">
           Loading Seller Studio...
         </div>
       }

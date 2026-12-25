@@ -43,7 +43,7 @@ export function Navbar() {
               />
               <span>
                 {primusLive
-                  ? "Primus zkTLS Live Keys Active"
+                  ? "Primus zkTLS Live"
                   : "Local Preview Mode · Awaiting Primus App Keys"}
               </span>
             </span>

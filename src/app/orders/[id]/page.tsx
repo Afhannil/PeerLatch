@@ -358,7 +358,7 @@ export default function EscrowDealRoomPage({
           {status?.configured ? (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-3.5 py-1.5 text-[12.5px] font-bold text-[#059669]">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              <span>Live Primus Keys Active</span>
+              <span>Primus zkTLS Live</span>
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] px-3.5 py-1.5 text-[12.5px] font-bold text-[#B45309]">

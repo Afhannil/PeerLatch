@@ -155,7 +155,7 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="anim-up-1 font-display text-[40px] sm:text-[54px] font-bold leading-[1.06] tracking-[-0.03em] text-[#16100C]">
+              <h1 className="anim-up-1 font-display text-[40px] sm:text-[54px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F4C5C]">
                 Settle Peer to Peer{" "}
                 <span className="block mt-1.5 min-h-[1.2em]">
                   <AnimatedCorridor corridors={CORRIDORS} />

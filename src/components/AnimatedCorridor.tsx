@@ -21,7 +21,7 @@ export function AnimatedCorridor({
   return (
     <span
       key={idx}
-      className="inline-block anim-corridor anim-orange-shimmer bg-gradient-to-r from-[#FF4D00] via-[#FF7A1A] to-[#E04300] bg-clip-text text-transparent underline decoration-[#FF4D00]/35 decoration-4 underline-offset-8"
+      className="inline-block anim-corridor anim-orange-shimmer bg-gradient-to-r from-[#FF4D00] via-[#FF7A1A] to-[#E04300] bg-clip-text text-transparent"
     >
       {corridors[idx]}
     </span>

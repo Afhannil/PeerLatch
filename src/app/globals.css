@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --warm-canvas: #fffaf7;
+  --sheet: #ffffff;
+  --charcoal: #16100c;
+  --charcoal-mid: #241913;
+  --ink: #17110d;
+  --ink-muted: #5c4b41;
+  --line-warm: #f0dfd4;
+  --primus-orange: #ff4d00;
+  --primus-orange-dark: #e04300;
+  --primus-soft: #fff1e8;
+  --verified: #059669;
+}
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-space-grotesk), "Segoe UI", sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--warm-canvas);
+  background-image:
+    radial-gradient(ellipse 72% 48% at 86% 2%, rgba(255, 77, 0, 0.11), transparent 60%),
+    radial-gradient(ellipse 56% 42% at 8% 88%, rgba(255, 138, 76, 0.08), transparent 58%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-dm-sans), "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), "Segoe UI", sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Translucent warm hero veil so ElasticBackdrop mesh flexes visibly behind hero */
+.desk-grid {
+  background-color: rgba(255, 250, 247, 0.54);
+  background-image:
+    radial-gradient(ellipse 62% 55% at 86% 12%, rgba(255, 77, 0, 0.12), transparent 62%),
+    radial-gradient(ellipse 52% 48% at 10% 88%, rgba(255, 122, 26, 0.08), transparent 60%);
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes corridorSwap {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes shimmerHeadline {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.65);
+  }
+}
+
+.anim-up {
+  animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-up-1 {
+  animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.anim-up-2 {
+  animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.anim-corridor {
+  animation: corridorSwap 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-orange-shimmer {
+  background-size: 220% 220%;
+  animation: shimmerHeadline 5.5s ease infinite;
+}
+
+.anim-pulse-dot {
+  animation: pulseDot 2.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-up,
+  .anim-up-1,
+  .anim-up-2,
+  .anim-corridor,
+  .anim-orange-shimmer,
+  .anim-pulse-dot {
+    animation: none;
+  }
+}
